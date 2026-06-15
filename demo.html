@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verscan — Full Presentation Script</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  /* ── Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f9fafb;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --border-light: #f3f4f6;
+    --text: #111827;
+    --text-2: #374151;
+    --text-3: #6b7280;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+    --info-text: #0369a1;
+    --tip-bg: #f0fdf4;
+    --tip-border: #86efac;
+    --nav-w: 240px;
+    --header-h: 56px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── Header ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 1.25rem; gap: 0.75rem;
+    z-index: 100;
+  }
+  .header-logo { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .header-sub { font-size: 13px; color: var(--text-3); }
+  .menu-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    padding: 6px; border-radius: 6px; color: var(--text-2);
+    margin-left: auto;
+  }
+  .menu-toggle i { font-size: 20px; }
+
+  /* ── Sidebar nav ── */
+  nav {
+    position: fixed; top: var(--header-h); left: 0; bottom: 0;
+    width: var(--nav-w); background: var(--surface); border-right: 1px solid var(--border);
+    overflow-y: auto; z-index: 90; padding: 0.5rem 0 2rem;
+    transition: transform 0.25s ease;
+  }
+  nav.closed { transform: translateX(-100%); }
+  .nav-group { padding: 0.75rem 0 0; }
+  .nav-group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--text-3); padding: 0 1rem 0.35rem; display: block;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 1rem; font-size: 13px; color: var(--text-2);
+    text-decoration: none; border-radius: 0; cursor: pointer; border: none;
+    background: none; width: 100%; text-align: left; line-height: 1.35;
+    transition: background 0.1s, color 0.1s;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--accent); }
+  .nav-item.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+  .nav-item i { font-size: 15px; flex-shrink: 0; opacity: 0.7; }
+
+  /* ── Main content ── */
+  main {
+    margin-left: var(--nav-w); margin-top: var(--header-h);
+    padding: 2rem 2.5rem; max-width: 860px;
+  }
+
+  /* ── Chapter headers ── */
+  .chapter {
+    margin-bottom: 2.5rem; padding-top: 0.5rem;
+  }
+  .chapter-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-3); margin-bottom: 0.25rem;
+  }
+  .chapter-title {
+    font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 0.35rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chapter-title i { font-size: 22px; color: var(--accent); }
+  hr.chapter-rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* ── Section ── */
+  .sec { margin-bottom: 2rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+  .sec-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--text-3); margin-bottom: 0.3rem;
+  }
+  .sec-title {
+    font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 0.65rem;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .sec-title i { font-size: 17px; color: var(--text-3); }
+  .sec-sub { font-size: 12px; color: var(--text-3); font-weight: 400; }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.25rem;
+  }
+
+  /* ── Lists ── */
+  ul { margin: 0; padding: 0 0 0 1.1rem; }
+  li { font-size: 14px; color: var(--text-2); line-height: 1.85; margin-bottom: 0.55rem; }
+  li:last-child { margin-bottom: 0; }
+
+  /* ── Thai text ── */
+  .th { color: var(--text-3); font-size: 13px; }
+  .def {
+    color: var(--text-3); font-size: 13px; display: block;
+    margin-top: 2px; margin-bottom: 6px;
+    padding-left: 0.6rem; border-left: 2px solid var(--border);
+  }
+  .note {
+    color: var(--text-3); font-size: 13px; display: block;
+    margin-top: 2px; margin-bottom: 6px;
+    padding-left: 0.6rem; border-left: 2px solid var(--border);
+  }
+
+  /* ── Transition block ── */
+  .transition {
+    background: var(--info-bg); border-left: 3px solid var(--info-border);
+    border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; margin-top: 1.1rem;
+    font-size: 13px; color: var(--info-text); font-style: italic;
+  }
+  .transition i { font-size: 13px; vertical-align: -1px; margin-right: 4px; }
+
+  /* ── Step blocks (demo sections) ── */
+  .step { margin-bottom: 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border-light); }
+  .step:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .step-num { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.25rem; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+  .step-body { font-size: 14px; color: var(--text-2); line-height: 1.85; }
+
+  /* ── Scenario blocks ── */
+  .scenario { background: var(--bg); border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.55rem; }
+  .scenario-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 0.35rem; }
+  .scenario-body { font-size: 13px; color: var(--text-2); line-height: 1.8; }
+
+  /* ── Tip ── */
+  .tip {
+    background: var(--tip-bg); border-left: 2px solid var(--tip-border);
+    border-radius: 0 6px 6px 0; padding: 0.5rem 0.85rem; margin-top: 0.5rem;
+    font-size: 13px; color: #166534;
+  }
+
+  /* ── Badges ── */
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin: 0 3px; vertical-align: middle; }
+  .blue { background: #dbeafe; color: #1d4ed8; }
+  .yellow { background: #fef9c3; color: #92400e; }
+  .green { background: #dcfce7; color: #166534; }
+  .gray-b { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+  .red-b { background: #fee2e2; color: #991b1b; }
+  .gray { background: #f3f4f6; color: #374151; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 0 2rem; }
+
+  /* ── Progress indicator ── */
+  .section-count {
+    display: flex; align-items: center; gap: 6px;
+    margin-left: auto; font-size: 12px; color: var(--text-3);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    main { margin-left: 0; padding: 1.25rem 1rem; }
+    nav { transform: translateX(-100%); }
+    nav.open { transform: translateX(0); }
+    .menu-toggle { display: flex; }
+    .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 80; }
+    .nav-overlay.visible { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <span class="header-logo">Verscan</span>
+  <span class="header-sub">Presentation Script</span>
+  <div class="section-count" id="sectionCount"></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</header>
+
+<!-- Nav overlay for mobile -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Sidebar Navigation -->
+<nav id="sidebar">
+
+  <div class="nav-group">
+    <span class="nav-group-label">Introduction</span>
+    <a class="nav-item" href="#sec1"><i class="ti ti-hand-stop"></i> Greeting</a>
+    <a class="nav-item" href="#sec2"><i class="ti ti-building"></i> About House of Dev</a>
+    <a class="nav-item" href="#sec3"><i class="ti ti-scan"></i> What is Verscan?</a>
+    <a class="nav-item" href="#sec4"><i class="ti ti-award"></i> Why Verscan?</a>
+    <a class="nav-item" href="#sec5"><i class="ti ti-list-numbers"></i> How It Works</a>
+  </div>
+
+  <div class="nav-group">
+    <span class="nav-group-label">Features & Platform</span>
+    <a class="nav-item" href="#sec6"><i class="ti ti-sparkles"></i> Outstanding Features</a>
+    <a class="nav-item" href="#sec7"><i class="ti ti-device-laptop"></i> Platform Availability</a>
+    <a class="nav-item" href="#sec8a"><i class="ti ti-qrcode"></i> QR Code Sticker</a>
+    <a class="nav-item" href="#sec8b"><i class="ti ti-wifi"></i> RFID Add-on</a>
+    <a class="nav-item" href="#sec8c"><i class="ti ti-settings-2"></i> Customization</a>
+    <a class="nav-item" href="#sec8d"><i class="ti ti-shield-lock"></i> Security Policy</a>
+    <a class="nav-item" href="#sec9"><i class="ti ti-users"></i> Our Clients</a>
+  </div>
+
+  <div class="nav-group">
+    <span class="nav-group-label">Live Demo</span>
+    <a class="nav-item" href="#sec10"><i class="ti ti-file-import"></i> 10 · Import Assets</a>
+    <a class="nav-item" href="#sec11"><i class="ti ti-qrcode"></i> 11 · QR Pairing</a>
+    <a class="nav-item" href="#sec12"><i class="ti ti-calendar-check"></i> 12 · Count Round</a>
+    <a class="nav-item" href="#sec13"><i class="ti ti-scan"></i> 13 · Counting</a>
+    <a class="nav-item" href="#sec14"><i class="ti ti-tool"></i> 14 · Repair System</a>
+  </div>
+
+  <div class="nav-group">
+    <span class="nav-group-label">Advanced Features</span>
+    <a class="nav-item" href="#sec15"><i class="ti ti-report-money"></i> 15 · Accounting</a>
+    <a class="nav-item" href="#sec16"><i class="ti ti-transfer"></i> 16 · Asset Transfer</a>
+    <a class="nav-item" href="#sec17"><i class="ti ti-stack-2"></i> 17 · Plans Overview</a>
+  </div>
+
+</nav>
+
+<!-- Main Content -->
+<main>
+
+  <!-- ════════════════════════════════ CHAPTER 1 ════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-label">Part 1</div>
+    <div class="chapter-title"><i class="ti ti-presentation"></i> Introduction</div>
+  </div>
+
+  <!-- SEC 1 -->
+  <div class="sec" id="sec1">
+    <div class="sec-label">Section 1</div>
+    <div class="sec-title"><i class="ti ti-hand-stop"></i> Greeting &amp; Introduction</div>
+    <div class="card">
+      <ul>
+        <li>Welcome everyone, and thank you for joining us today. <span class="th">(ขอบคุณทุกท่านที่สละเวลามาในวันนี้)</span></li>
+        <li>Today I'd like to introduce <strong>Verscan</strong> — an application designed specifically for fixed asset verification and counting. <span class="th">(แอปพลิเคชันสำหรับการตรวจนับสินทรัพย์ถาวรโดยเฉพาะ)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "But before we dive into Verscan itself, let me give you a quick introduction to the company behind it."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 2 -->
+  <div class="sec" id="sec2">
+    <div class="sec-label">Section 2</div>
+    <div class="sec-title"><i class="ti ti-building"></i> About House of Dev</div>
+    <div class="card">
+      <ul>
+        <li>House of Dev is a software development company <span class="th">(บริษัทพัฒนาซอฟต์แวร์)</span> with over <strong>8 years</strong> of experience, <strong>200+ projects</strong> delivered, and <strong>100+ clients</strong> across both public and private sectors. <span class="th">(ทั้งภาครัฐและเอกชน)</span></li>
+        <li>We offer three core solutions:
+          <ul style="margin-top:0.3rem;">
+            <li><strong>ERP Solution</strong> — including Verscan, our flagship fixed asset platform.</li>
+            <li><strong>Martech</strong> — enterprise marketing technology for events and boosting engagement. <span class="th">(เพิ่ม engagement สำหรับองค์กรและอีเวนต์)</span></li>
+            <li><strong>Platform Development</strong> — custom web and app development, or upgrading existing systems. <span class="th">(พัฒนาระบบใหม่หรือต่อยอดจากระบบเดิม)</span></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Now let's take a closer look at one of our flagship products — Verscan."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 3 -->
+  <div class="sec" id="sec3">
+    <div class="sec-label">Section 3</div>
+    <div class="sec-title"><i class="ti ti-scan"></i> What is Verscan?</div>
+    <div class="card">
+      <ul>
+        <li>Verscan is a fixed asset verification application <span class="th">(แอปพลิเคชันสำหรับตรวจนับสินทรัพย์ถาวร)</span> — easy to use, fast, and built for accuracy.</li>
+        <li>Uses <strong>QR code stickers</strong> to identify and scan each asset. <span class="th">(ใช้สติกเกอร์ QR code ติดสินทรัพย์แต่ละชิ้น)</span></li>
+        <li>Available on <strong>iOS and Android</strong> for mobile users, and also fully accessible via <strong>PC / web browser</strong> — no download required. <span class="th">(ไม่ต้องติดตั้งแอปก็ใช้งานผ่านเว็บได้เลย)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "So why should your organization choose Verscan? Let me walk you through the key reasons."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 4 -->
+  <div class="sec" id="sec4">
+    <div class="sec-label">Section 4</div>
+    <div class="sec-title"><i class="ti ti-award"></i> Why Verscan?</div>
+    <div class="card">
+      <ul>
+        <li><strong>Reduces cost and human error</strong> <span class="th">(ลดต้นทุนและความผิดพลาดจากมนุษย์)</span> — purpose-built for fixed asset verification.</li>
+        <li><strong>Simple 3-step process</strong> — clear and straightforward, minimal training required. <span class="th">(ใช้งานง่าย เพียง 3 ขั้นตอน)</span></li>
+        <li><strong>Real-time processing and dashboard</strong> — view live results from anywhere, at any time. <span class="th">(ดูผลสดๆ ได้จากทุกที่ทุกเวลา)</span></li>
+        <li><strong>Unlimited user access</strong> — no per-seat limit; your entire organization can log in simultaneously. <span class="th">(ไม่จำกัดจำนวนผู้ใช้งาน)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "And to keep things even simpler, the entire verification process comes down to just 3 steps."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 5 -->
+  <div class="sec" id="sec5">
+    <div class="sec-label">Section 5</div>
+    <div class="sec-title"><i class="ti ti-list-numbers"></i> How It Works — 3 Steps</div>
+    <div class="card">
+      <ul>
+        <li><strong>Step 1 — Scan:</strong> Use the app to scan the QR code on the asset. <span class="th">(สแกน QR code บนสินทรัพย์)</span></li>
+        <li><strong>Step 2 — Update status:</strong> Select the asset's current condition — Active, Inactive, or Damaged. <span class="th">(ระบุสภาพ: ใช้งานได้, ไม่ได้ใช้งาน, หรือชำรุด)</span></li>
+        <li><strong>Step 3 — Save:</strong> Confirm and save. That's it. <span class="th">(กดบันทึก — เสร็จสิ้น)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Beyond these 3 steps, Verscan also comes packed with powerful features."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ════════════════════════════════ CHAPTER 2 ════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-label">Part 2</div>
+    <div class="chapter-title"><i class="ti ti-sparkles"></i> Features &amp; Platform</div>
+  </div>
+
+  <!-- SEC 6 -->
+  <div class="sec" id="sec6">
+    <div class="sec-label">Section 6</div>
+    <div class="sec-title"><i class="ti ti-sparkles"></i> Outstanding Features</div>
+    <div class="card">
+      <ul>
+        <li><strong>Asset condition tracking</strong> <span class="th">(ระบุสภาพการใช้งาน)</span><br><span class="def">Record the current operational condition of each asset — Active, Inactive, or Damaged. <span class="th">(บันทึกสภาพสินทรัพย์แต่ละชิ้น ณ ปัจจุบัน)</span></span></li>
+        <li><strong>Location verification</strong> <span class="th">(ระบุตำแหน่งที่อยู่สินทรัพย์)</span><br><span class="def">Confirm and track the physical location of every asset. <span class="th">(ยืนยันและติดตามตำแหน่งของสินทรัพย์แต่ละชิ้น)</span></span></li>
+        <li><strong>Photo capture</strong> <span class="th">(บันทึกภาพสินทรัพย์)</span><br><span class="def">Take and save photos of each asset to document its appearance and track changes over time. <span class="th">(ถ่ายและบันทึกภาพเพื่อเก็บหลักฐาน)</span></span></li>
+        <li><strong>Digital report signing</strong> <span class="th">(เซ็นรับรองรายงานการตรวจนับ)</span><br><span class="def">Certify asset verification reports with digital signatures for compliance. <span class="th">(เซ็นรับรองรายงานแบบดิจิทัลเพื่อความน่าเชื่อถือ)</span></span></li>
+        <li><strong>Real-time result monitoring</strong> <span class="th">(ติดตามผลแบบ real-time)</span><br><span class="def">View live audit progress on the dashboard from anywhere. <span class="th">(ดูผลสดๆ ผ่าน dashboard โดยไม่ต้องรอรายงานหลังจบงาน)</span></span></li>
+        <li><strong>Depreciation calculation and financial reports</strong> <span class="th">(คำนวณค่าเสื่อมราคาและรายงานบัญชี)</span><br><span class="def">Automatically calculate asset depreciation and generate financial reports ready for export. <span class="th">(คำนวณค่าเสื่อมราคาอัตโนมัติ)</span></span></li>
+        <li><strong>Repair management and activity log</strong> <span class="th">(ระบบซ่อมบำรุงและรายงานประวัติ)</span><br><span class="def">Track repair requests and maintain a complete history of all changes to each asset. <span class="th">(ติดตามการซ่อมบำรุงและเก็บประวัติการเปลี่ยนแปลงครบถ้วน)</span></span></li>
+        <li><strong>Audit standard compliance</strong> <span class="th">(ตรวจสอบตามมาตรฐานการสอบบัญชี)</span><br><span class="def">Newest feature — supports asset verification aligned with official accounting audit standards. <span class="th">(ฟีเจอร์ใหม่ล่าสุด รองรับมาตรฐานการสอบบัญชีเพื่อรองรับผู้ตรวจสอบภายนอก)</span></span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "On top of all these features, Verscan is designed to work across all platforms."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 7 -->
+  <div class="sec" id="sec7">
+    <div class="sec-label">Section 7</div>
+    <div class="sec-title"><i class="ti ti-device-laptop"></i> Platform Availability</div>
+    <div class="card">
+      <ul>
+        <li>Verscan is fully <strong>responsive</strong> — accessible from any device, anytime, anywhere. <span class="th">(ใช้งานได้ทุกอุปกรณ์ ทุกที่ ทุกเวลา)</span></li>
+        <li>Available on <strong>iOS and Android</strong> for mobile scanning in the field. <span class="th">(รองรับ iOS และ Android)</span></li>
+        <li>Also fully accessible via <strong>PC / web browser</strong> — no installation needed. <span class="th">(ใช้ผ่านเว็บเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง)</span></li>
+        <li>One system, seamless experience across every device. <span class="th">(ระบบเดียว ใช้งานได้ราบรื่นทุก platform)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Now let's talk about how Verscan actually works on the ground — starting with the QR code stickers."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 8A -->
+  <div class="sec" id="sec8a">
+    <div class="sec-label">Section 8</div>
+    <div class="sec-title"><i class="ti ti-qrcode"></i> QR Code Sticker</div>
+    <div class="card">
+      <ul>
+        <li>Verscan works with <strong>QR code stickers</strong> attached to each asset. <span class="th">(ใช้สติกเกอร์ QR code ติดบนสินทรัพย์แต่ละชิ้น)</span></li>
+        <li>Available in <strong>4 sizes</strong> — from small to large, with the biggest size comparable to a 10-baht coin. <span class="th">(มี 4 ขนาด โดยขนาดใหญ่สุดใกล้เคียงกับเหรียญ 10 บาท)</span></li>
+        <li>Made from <strong>PP + PVC material</strong> — waterproof, heat-resistant, and built to last. <span class="th">(วัสดุ PP + PVC กันน้ำ ทนความร้อน)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "For larger enterprises that need even faster verification, we also offer an RFID add-on."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 8B -->
+  <div class="sec" id="sec8b">
+    <div class="sec-label">Section 8 — continued</div>
+    <div class="sec-title"><i class="ti ti-wifi"></i> RFID Add-on</div>
+    <div class="card">
+      <ul>
+        <li>For large enterprises with a high volume of assets, Verscan offers an optional <strong>RFID add-on</strong>. <span class="th">(สำหรับองค์กรขนาดใหญ่ที่มีสินทรัพย์จำนวนมาก)</span></li>
+        <li>RFID significantly reduces the time needed to verify assets — no need to scan one by one. <span class="th">(ย่นระยะเวลาการตรวจนับ ไม่ต้องสแกนทีละชิ้น)</span></li>
+        <li>Pricing covers the <strong>RFID handheld reader</strong> and <strong>RFID tags</strong> separately — details on the pricing slide. <span class="th">(ราคาแยกสำหรับ handheld reader และ RFID tag)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Because House of Dev is a tech company at heart, everything we offer is customizable."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 8C -->
+  <div class="sec" id="sec8c">
+    <div class="sec-label">Section 8 — continued</div>
+    <div class="sec-title"><i class="ti ti-settings-2"></i> Customization &amp; Integration</div>
+    <div class="card">
+      <ul>
+        <li><strong>Custom QR sticker design</strong> — add your company logo to the QR stickers. <span class="th">(ใส่โลโก้บริษัทลงบนสติกเกอร์ QR)</span></li>
+        <li><strong>First-time installation support</strong> — our team can assist on-site with the initial setup. <span class="th">(ทีมงานช่วยติดตั้งสติกเกอร์ครั้งแรก on-site)</span></li>
+        <li><strong>ERP integration</strong> — Verscan can connect with your existing ERP systems such as SAP or Oracle. <span class="th">(เชื่อมต่อกับระบบ ERP ที่มีอยู่แล้ว เช่น SAP หรือ Oracle)</span></li>
+        <li><strong>Flexible data storage</strong> — choose between cloud storage (AWS, Microsoft Azure) or your own on-premise server. <span class="th">(เก็บข้อมูลบน cloud หรือ server ของบริษัทเองได้)</span></li>
+        <li>All customization options are <strong>optional add-ons</strong> — open to discussing what works best for your organization. <span class="th">(ทุกอย่างเป็น optional สามารถพูดคุยและปรับได้)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "But first — a quick note on data security."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 8D -->
+  <div class="sec" id="sec8d">
+    <div class="sec-label">Section 8 — Before Demo</div>
+    <div class="sec-title"><i class="ti ti-shield-lock"></i> Information Security Policy <span class="sec-sub">(นโยบายการรักษาความปลอดภัยของข้อมูล)</span></div>
+    <div class="card">
+      <ul>
+        <li>Verscan stores all data on <strong>Google Cloud Services</strong> — meeting international security standards. <span class="th">(จัดเก็บข้อมูลบน Google Cloud ตามมาตรฐานความปลอดภัยระดับสากล)</span></li>
+        <li>We perform <strong>regular data backups</strong> to ensure no data is ever lost. <span class="th">(สำรองข้อมูลสม่ำเสมอ)</span></li>
+        <li>Each organization's data is strictly separated and protected. <span class="th">(ข้อมูลของแต่ละองค์กรได้รับการแยกและปกป้องอย่างเข้มงวด)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "With that assurance in mind, let me introduce some of the organizations that already trust Verscan."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 9 -->
+  <div class="sec" id="sec9">
+    <div class="sec-label">Section 9</div>
+    <div class="sec-title"><i class="ti ti-users"></i> Our Clients <span class="sec-sub">(ลูกค้าที่ไว้วางใจเรา)</span></div>
+    <div class="card">
+      <ul>
+        <li>Verscan is trusted by leading organizations across a wide range of industries: <span class="th">(Verscan ได้รับความไว้วางใจจากองค์กรชั้นนำหลายอุตสาหกรรม)</span></li>
+        <li><strong>Finance &amp; securities</strong> — กลุ่มหลักทรัพย์บัวหลวง</li>
+        <li><strong>Real estate</strong> — Singha Estate and other leading property groups. <span class="th">(กลุ่มอสังหาริมทรัพย์ชั้นนำ)</span></li>
+        <li><strong>Healthcare</strong> — hospital groups. <span class="th">(กลุ่มโรงพยาบาล)</span></li>
+        <li><strong>Food &amp; beverage</strong> — Yuzu Group and related brands.</li>
+        <li><strong>Education</strong> — KIS International School and other institutions. <span class="th">(สถาบันการศึกษานานาชาติ)</span></li>
+        <li>Spanning both public and private sectors across Thailand. <span class="th">(ครอบคลุมทั้งภาครัฐและเอกชน)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "And now — the part you've been waiting for. Let's jump into the live demo of Verscan. <span class="th">(ถึงเวลาดู demo กันแล้วครับ/ค่ะ)</span>"</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ CHAPTER 3 ════════════════════════════════ -->
+  <hr class="chapter-rule">
+  <div class="chapter">
+    <div class="chapter-label">Part 3</div>
+    <div class="chapter-title"><i class="ti ti-player-play"></i> Live Demo — Sections 10–14</div>
+  </div>
+
+  <!-- SEC 10 -->
+  <div class="sec" id="sec10">
+    <div class="sec-label">Section 10 — Demo Part 1</div>
+    <div class="sec-title"><i class="ti ti-file-import"></i> Importing Asset Data into Verscan <span class="sec-sub">(การนำเข้าข้อมูลสินทรัพย์)</span></div>
+    <div class="card">
+
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Enter the system — Asset Dashboard <span class="th">(หน้า Asset Dashboard)</span></div>
+        <p class="step-body">When you first log in to Verscan, the page you land on is called the <strong>Asset Dashboard</strong>. <span class="th">(หน้าแรกที่เห็นหลังจากเข้าสู่ระบบ Verscan คือ Asset Dashboard)</span> This is the central hub — you can see all your assets listed here, search or filter them, and navigate to other features.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Click "+ เพิ่มสินทรัพย์" → "นำเข้าข้อมูล (Excel File)"</div>
+        <p class="step-body">To add assets, click the <strong>"+ เพิ่มสินทรัพย์"</strong> button. A dropdown appears with two options — add a single asset manually, or import multiple assets via Excel. <span class="th">(มีสองตัวเลือก คือเพิ่มทีละรายการ หรือนำเข้าจาก Excel)</span> Select <strong>"นำเข้าข้อมูล (Excel File)"</strong> for bulk import.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Download the Excel template <span class="th">(ดาวน์โหลด template)</span></div>
+        <p class="step-body">A pop-up appears. Click <strong>"ดาวน์โหลด template"</strong> — this gives you the official Verscan Excel template with all the correct columns pre-structured. <span class="th">(ดาวน์โหลด template Excel ที่มีโครงสร้างคอลัมน์ถูกต้องจากระบบ)</span> Always use this template — the column order and naming must match exactly.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Understand the color-coded columns <span class="th">(ทำความเข้าใจสีของแต่ละคอลัมน์)</span></div>
+        <p class="step-body">Each column is color-coded to show its importance:</p>
+        <div class="scenario">
+          <div class="scenario-title"><span class="badge blue">Blue — Required always</span></div>
+          <div class="scenario-body"><strong>รหัสสินทรัพย์ (Asset Code)</strong> and <strong>ชื่อสินทรัพย์ (Asset Name)</strong>. Mandatory every time — the system uses these as primary keys to create new records or update existing ones. <span class="th">(ระบบใช้รหัสและชื่อสินทรัพย์เป็น key หลัก)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title"><span class="badge yellow">Yellow — Asset details</span></div>
+          <div class="scenario-body">Descriptive info — category, subcategory, location, building, floor, department. Not mandatory, but the more complete, the more useful. <span class="th">(ไม่บังคับ แต่ยิ่งกรอกครบยิ่งมีประโยชน์มากขึ้น)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title"><span class="badge green">Green — Accounting &amp; depreciation data</span></div>
+          <div class="scenario-body">Purchase date, price, useful life, depreciation method. <strong>All green columns must be complete</strong> for the system to auto-calculate depreciation. <span class="th">(ต้องกรอกครบทุกช่องเพื่อให้ระบบคำนวณค่าเสื่อมราคาอัตโนมัติ)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title"><span class="badge gray-b">Free columns ×4 — Customizable</span></div>
+          <div class="scenario-body">4 custom columns you can rename to track any additional info your organization needs — e.g. vendor name, warranty expiry. <span class="th">(คอลัมน์ custom 4 ช่อง สามารถเปลี่ยนชื่อได้)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title"><span class="badge gray-b">Gray — Do not fill in</span></div>
+          <div class="scenario-body">Auto-populated by the system on export (e.g. QR registration status, last updated date). Leave blank when importing. <span class="th">(ระบบกรอกอัตโนมัติเมื่อ export ออก)</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Fill in the template and save</div>
+        <p class="step-body">Fill in all relevant columns. Each row = one asset. At minimum, fill in the blue columns for every row. <span class="th">(ตรวจให้แน่ใจว่ากรอกคอลัมน์สีน้ำเงินทุกแถว เมื่อกรอกครบแล้วให้บันทึกไฟล์)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 6</div>
+        <div class="step-title">Import the file — click "นำเข้าสินทรัพย์"</div>
+        <p class="step-body">Go back to Asset Dashboard. Click <strong>"+ เพิ่มสินทรัพย์"</strong> → <strong>"นำเข้าข้อมูล (Excel File)"</strong> → click <strong>"นำเข้าสินทรัพย์"</strong> to choose and upload your completed file. <span class="th">(กดเพิ่มสินทรัพย์ → นำเข้าข้อมูล แล้วเลือกไฟล์ที่กรอกข้อมูลแล้ว)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 7</div>
+        <div class="step-title">Review the preview and status indicators</div>
+        <p class="step-body">The system shows a full preview before saving. Each row has a <strong>status indicator</strong>:</p>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-body">
+            <strong>🟢 New</strong> — Brand new asset; will be created. <span class="th">(สินทรัพย์ใหม่ที่ยังไม่มีในระบบ)</span><br><br>
+            <strong>🔵 Updated</strong> — Asset already exists; data will be refreshed. <span class="th">(มีอยู่แล้ว ข้อมูลจะถูกอัปเดต)</span><br><br>
+            <strong>⬜ Incorrect</strong> — Error in one or more fields; hover for tooltip showing which column. Fix in Excel and re-import. <span class="th">(มีข้อผิดพลาด เอาเมาส์วางบนแถวนั้น ระบบจะแจ้งว่าคอลัมน์ไหนผิด)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 8</div>
+        <div class="step-title">Confirm the import — Save / ยืนยัน</div>
+        <p class="step-body">Once all rows show New or Updated status, click <strong>Save / ยืนยัน</strong>. The system processes the file and all assets appear in the Asset Dashboard. <span class="th">(ระบบจะประมวลผลและสินทรัพย์ทั้งหมดจะปรากฏใน Asset Dashboard)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 9</div>
+        <div class="step-title">View assets — List View and Grid View</div>
+        <p class="step-body">After import, assets appear in <strong>List View</strong>. Switch to <strong>Grid View</strong> using the view toggle button at the top right — each asset displays as a card with its photo. <span class="th">(กดปุ่มสลับมุมมองมุมบนขวา เพื่อเปลี่ยนเป็น Grid View)</span></p>
+        <div class="tip">💡 Tip: You can switch between List and Grid view anytime — both show the same data, just in different formats.</div>
+      </div>
+
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Now that all our asset data is in the system, the next step is to physically connect each asset to its own unique QR code sticker — a process we call registration."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 11 -->
+  <div class="sec" id="sec11">
+    <div class="sec-label">Section 11 — Demo Part 2</div>
+    <div class="sec-title"><i class="ti ti-qrcode"></i> Registering &amp; Pairing Assets with QR Code Stickers <span class="sec-sub">(การลงทะเบียนผูกคู่สินทรัพย์)</span></div>
+    <div class="card">
+
+      <div class="step">
+        <div class="step-num">Overview</div>
+        <div class="step-title">What is QR code pairing?</div>
+        <p class="step-body">Every Verscan sticker has a <strong>unique 11-digit code</strong>. Pairing tells the system: "this specific sticker belongs to this specific asset." <span class="th">(การผูกคู่คือการบอกระบบว่าสติกเกอร์ดวงนี้เป็นของสินทรัพย์รายการนี้)</span> Once paired, scanning the sticker instantly pulls up all the asset's information.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Peel off a QR sticker and open the asset record</div>
+        <p class="step-body">Take one QR code sticker. In Verscan, open the asset record you want to pair it with. Navigate to the <strong>QR Code tab</strong>. You'll see the option to scan and register. <span class="th">(เปิดรายการสินทรัพย์ แล้วไปที่แท็บ QR Code)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Click Scan — open the camera and scan the sticker</div>
+        <p class="step-body">Click <strong>Scan</strong> — the device camera opens automatically. Point it at the QR code on the sticker. <span class="th">(กดปุ่มสแกน กล้องจะเปิดอัตโนมัติ ชี้กล้องไปที่ QR Code)</span> The system reads the 11-digit code and links it to this asset record.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Review asset details before confirming</div>
+        <p class="step-body">After scanning, the system shows the asset's full record. This is a good moment to review and fill in anything missing:</p>
+        <div class="scenario">
+          <div class="scenario-title">📍 Location</div>
+          <div class="scenario-body">Check that the location matches where the asset is physically right now. If a floor plan is available, mark the exact position on the map. <span class="th">(ตรวจสอบว่าตำแหน่งตรงกับที่อยู่จริง และ mark ตำแหน่งบนแผนผังได้)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title">📊 Accounting data</div>
+          <div class="scenario-body">Review the financial and depreciation information from the green columns. Edit if needed. <span class="th">(ตรวจสอบข้อมูลทางบัญชีและค่าเสื่อมราคา)</span></div>
+        </div>
+        <div class="scenario" style="margin-top:0.5rem;">
+          <div class="scenario-title">📷 Photo — most important step</div>
+          <div class="scenario-body">Capture a photo of the asset's <strong>current condition</strong> — this becomes the baseline record. On mobile, tap the camera button and take the photo directly. On web, upload an image file. <span class="th">(ถ่ายภาพสภาพปัจจุบันเพื่อเก็บเป็นหลักฐานสภาพเริ่มต้น)</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Click Confirm / ยืนยัน</div>
+        <p class="step-body">Click <strong>Confirm</strong> to complete the pairing. <span class="th">(กดยืนยันเพื่อเสร็จสิ้นการผูกคู่)</span> This QR code sticker is now permanently linked to this asset. Stick the sticker onto the physical asset — that asset is registered.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Repeat for all remaining assets</div>
+        <p class="step-body">Repeat for every asset — peel a sticker, open the asset record, scan, add a photo, and confirm. <span class="th">(ทำซ้ำกับสินทรัพย์ทุกรายการ)</span></p>
+        <div class="tip">💡 Tip: Registration can also be done during the actual counting round — staff can scan an unregistered asset's sticker and pair it on the spot.</div>
+      </div>
+
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Every asset now has its own QR code sticker. We're ready to open our first inventory count round."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 12 -->
+  <div class="sec" id="sec12">
+    <div class="sec-label">Section 12 — Demo Part 3</div>
+    <div class="sec-title"><i class="ti ti-calendar-check"></i> Opening an Inventory Count Round <span class="sec-sub">(การเปิดรอบการตรวจนับ)</span></div>
+    <div class="card">
+
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Navigate to การตรวจนับ (Inventory Count) and click "+ สร้างรอบการตรวจนับ"</div>
+        <p class="step-body">In the main navigation, click <strong>การตรวจนับ</strong>. Then click <strong>"+ สร้างรอบการตรวจนับ"</strong> to create a new count round. A form will appear with three parts to fill in. <span class="th">(กด + สร้างรอบการตรวจนับ จะมีฟอร์ม 3 ส่วนให้กรอก)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Fill in Part 1 — รอบการตรวจนับ (Count Round details)</div>
+        <p class="step-body">Basic details of this count round:</p>
+        <div class="scenario">
+          <div class="scenario-body">
+            • <strong>ชื่อรอบ (Round name)</strong> — e.g. "ตรวจนับประจำปี 2567" or "Q1 Count — Bangkok HQ." <span class="th">(ตั้งชื่อรอบที่สื่อความหมายชัดเจน)</span><br><br>
+            • <strong>วันสิ้นสุด (End date)</strong> — deadline by which all counting must be completed. <span class="th">(กำหนดวันสิ้นสุดที่ต้องตรวจนับให้เสร็จ)</span><br><br>
+            • <strong>หมายเหตุ (Notes)</strong> — instructions for the team. e.g. "Start with the 3rd floor server room." <span class="th">(เพิ่มคำแนะนำหรือหมายเหตุสำหรับทีม)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Fill in Part 2 — เงื่อนไขรายการสินทรัพย์ (Asset filter conditions)</div>
+        <p class="step-body">Define <strong>which assets are included</strong> in this round. Click <strong>จัดการเงื่อนไข</strong> — filter by category, branch, department, floor, or other fields. If no filter is applied, <strong>all assets</strong> are included. <span class="th">(หากไม่กรอง สินทรัพย์ทุกรายการจะถูกรวมในรอบนี้)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Fill in Part 3 — ผู้เกี่ยวข้อง (Assign responsible staff)</div>
+        <p class="step-body">Tick the checkbox next to each staff member's name, or use the <strong>toggle switch</strong> to invite all members at once. <span class="th">(ติ๊กหน้าชื่อแต่ละคน หรือใช้สวิตช์เพื่อเชิญสมาชิกทั้งหมด)</span> Selected staff receive a notification. <span class="th">(เจ้าหน้าที่ที่เลือกจะได้รับการแจ้งเตือน)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Click สร้าง (Create) — the round is now live</div>
+        <p class="step-body">Click <strong>สร้าง</strong>. The system generates the count round and takes you to its <strong>dashboard</strong> — showing the round's name, end date, assets included, assigned staff, and overall progress tracker. <span class="th">(ระบบจะสร้างรอบและพาไปที่ dashboard)</span></p>
+      </div>
+
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "The round is now live and all assigned staff can start scanning."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 13 -->
+  <div class="sec" id="sec13">
+    <div class="sec-label">Section 13 — Demo Part 4</div>
+    <div class="sec-title"><i class="ti ti-scan"></i> Counting Assets <span class="sec-sub">(การตรวจนับสินทรัพย์)</span></div>
+    <div class="card">
+
+      <div class="step">
+        <div class="step-num">Overview</div>
+        <div class="step-title">How does counting work?</div>
+        <p class="step-body">Once the round is open, assigned staff take their phone or device, open Verscan, navigate to the active count round, and begin scanning assets one by one. <span class="th">(เปิดแอป Verscan ไปที่รอบที่กำลังดำเนินการ และเริ่มสแกนสินทรัพย์)</span> Each scan takes only a few seconds. Three real-world scenarios below:</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Scenario 1</div>
+        <div class="step-title">Asset in good condition — Active</div>
+        <p class="step-body">Scan the QR code — the system pulls up the asset's registered info and baseline photo instantly. <span class="th">(สแกน QR Code ระบบดึงข้อมูลที่ลงทะเบียนไว้ขึ้นมาทันที)</span></p>
+        <div class="scenario">
+          <div class="scenario-body">
+            1. Review the displayed information. <span class="th">(ตรวจสอบข้อมูลที่แสดง)</span><br><br>
+            2. Optionally add a new photo for comparison. <span class="th">(เพิ่มรูปถ่ายปัจจุบัน)</span><br><br>
+            3. Add a หมายเหตุ (note) if needed. <span class="th">(เพิ่มหมายเหตุ)</span><br><br>
+            4. If location hasn't changed, leave as-is. <span class="th">(หาก Location ไม่เปลี่ยน ปล่อยไว้ตามเดิม)</span><br><br>
+            5. Select status: <strong>Active</strong> → click <strong>Save / บันทึก</strong>. <span class="th">(เลือกสถานะ Active แล้วกดบันทึก)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Scenario 2</div>
+        <div class="step-title">Asset has moved to a different location</div>
+        <p class="step-body">Scan the QR code — the system shows the registered location but the asset is somewhere different. Update it:</p>
+        <div class="scenario">
+          <div class="scenario-body">
+            1. Click the <strong>edit (pencil) icon</strong> to open the full detail page. <span class="th">(กดไอคอนดินสอ)</span><br><br>
+            2. Update the location fields — change floor, department, building, or zone. <span class="th">(อัปเดตชั้น แผนก อาคาร หรือโซน)</span><br><br>
+            3. Click <strong>Confirm / ยืนยัน</strong>. <span class="th">(กดยืนยัน)</span> The asset record now shows the updated location.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Scenario 3</div>
+        <div class="step-title">Asset is damaged — Damaged status</div>
+        <p class="step-body">Scan the QR code — asset info appears but it's visibly damaged:</p>
+        <div class="scenario">
+          <div class="scenario-body">
+            1. <strong>Add photos</strong> of the damage — close-up shots clearly showing the problem. <span class="th">(เพิ่มรูปถ่ายความเสียหาย)</span><br><br>
+            2. Select status: <strong>Damaged</strong>. <span class="th">(เลือกสถานะ Damaged)</span><br><br>
+            3. A <strong>หมายเหตุ</strong> field becomes required — describe the problem clearly, e.g. "Keyboard keys broken" or "Screen cracked top-right." <span class="th">(ช่องหมายเหตุจะต้องกรอก — อธิบายปัญหาให้ชัดเจน)</span><br><br>
+            4. Click <strong>Save / บันทึก</strong>.
+          </div>
+        </div>
+        <div class="tip">💡 Professional plan: Marking an asset as Damaged automatically triggers the repair notification system — a repair request is created and the maintenance team is notified. <span class="th">(สำหรับแผน Professional การตั้งสถานะ Damaged จะเรียกใช้ระบบแจ้งซ่อมอัตโนมัติ)</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Live tracking</div>
+        <div class="step-title">Monitor real-time progress on the dashboard</div>
+        <p class="step-body">While staff are counting, the monitoring team can watch live. The main <strong>การตรวจนับ</strong> menu shows the active round with a <strong>percentage progress bar</strong>. <span class="th">(ทีมผู้ดูแลดูความคืบหน้าสดๆ ผ่าน progress bar เป็นเปอร์เซ็นต์)</span></p>
+        <div class="scenario">
+          <div class="scenario-body">
+            Click the card to see: Active / Inactive / Damaged counts, every asset scanned (with who counted it and when), and a filter by status. <span class="th">(กดการ์ดเพื่อดูรายละเอียดเพิ่มเติม)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Sign-off</div>
+        <div class="step-title">Department sign-off — เซ็นรับรอง</div>
+        <p class="step-body">Each department head can officially confirm their area is fully counted by clicking <strong>เซ็นรับรอง</strong>. The monitoring team sees on the dashboard which branches have signed off and which are still in progress. <span class="th">(ทีมผู้ดูแลเห็นบน dashboard ว่าแผนกไหนเซ็นรับรองแล้ว)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Closing</div>
+        <div class="step-title">Close the round and review history</div>
+        <p class="step-body">Once everything is counted and all departments have signed off, click <strong>ปิดรอบ (Close Round)</strong>. The round is now archived. Click the <strong>clock icon</strong> to review past rounds and export the round's data to Excel. <span class="th">(เมื่อตรวจนับเสร็จและเซ็นรับรองครบแล้ว กดปิดรอบ)</span></p>
+      </div>
+
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "Any asset flagged as Damaged during the count is automatically sent to the repair notification system."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 14 -->
+  <div class="sec" id="sec14">
+    <div class="sec-label">Section 14 — Demo Part 5</div>
+    <div class="sec-title"><i class="ti ti-tool"></i> Repair Notification System <span class="sec-sub">(ระบบแจ้งซ่อม)</span></div>
+    <div class="card">
+
+      <div class="step">
+        <div class="step-num">Overview</div>
+        <div class="step-title">How does the repair system work?</div>
+        <p class="step-body">The moment an asset is saved with <strong>Damaged</strong> status, the system automatically generates a repair notification and alerts the maintenance team. <span class="th">(ทันทีที่สินทรัพย์ถูกบันทึกด้วยสถานะ Damaged ระบบจะสร้างการแจ้งซ่อมอัตโนมัติ)</span> No damaged asset ever falls through the cracks.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">View all repair requests</div>
+        <p class="step-body">The maintenance team opens <strong>การแจ้งซ่อม</strong> → <strong>การแจ้งซ่อมทั้งหมด</strong>. Shows all outstanding requests — each with asset name, problem description, and severity level. <span class="th">(แสดงรายการแจ้งซ่อมพร้อมชื่อสินทรัพย์ คำอธิบายปัญหา และระดับความรุนแรง)</span></p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Update the repair status</div>
+        <p class="step-body">For each request, select a status from the dropdown:</p>
+        <div class="scenario">
+          <div class="scenario-body">
+            • <strong>กำลังซ่อม</strong> — Repair in progress. <span class="th">(กำลังดำเนินการซ่อม)</span><br>
+            • <strong>เสร็จแล้ว</strong> — Repair complete. <span class="th">(ซ่อมเสร็จเรียบร้อย)</span><br>
+            • <strong>เสียซ่อมไม่ได้</strong> — Cannot be repaired — may need write-off or replacement. <span class="th">(ซ่อมไม่ได้ อาจต้องตัดจำหน่าย)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Open the ใบแจ้งซ่อม (Repair Form)</div>
+        <p class="step-body">Clicking any repair request opens its detailed form, containing:</p>
+        <div class="scenario">
+          <div class="scenario-body">
+            • <strong>ผู้รับผิดชอบการซ่อม</strong> — who is assigned to handle the repair.<br>
+            • <strong>สถานะปัจจุบัน</strong> — current repair status.<br>
+            • <strong>ระดับความเร่งด่วน</strong> — urgency level.<br>
+            • Damage photos and notes entered by field staff during counting. <span class="th">(รูปภาพและหมายเหตุที่เจ้าหน้าที่กรอกระหว่างตรวจนับ)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Record repair work and costs</div>
+        <p class="step-body">Log what repair work was done. If a spare part was purchased, record the item name and cost — e.g. <em>"Purchased replacement keyboard — 880 THB."</em> <span class="th">(บันทึกรายละเอียดงานซ่อมและค่าใช้จ่าย)</span></p>
+        <div class="tip">💡 This cost information flows directly to the accounting team — for updating the asset's book value or recording it as a maintenance expense. <span class="th">(ข้อมูลค่าใช้จ่ายจะถูกส่งต่อไปยังฝ่ายบัญชีโดยตรง)</span></div>
+      </div>
+
+      <div class="transition"><i class="ti ti-check"></i> Closing: "And that's the complete Verscan workflow — from importing asset data, pairing QR stickers, opening and running a count round with real-time monitoring, right through to the repair management system."</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ CHAPTER 4 ════════════════════════════════ -->
+  <hr class="chapter-rule">
+  <div class="chapter">
+    <div class="chapter-label">Part 4</div>
+    <div class="chapter-title"><i class="ti ti-report-money"></i> Advanced Features</div>
+  </div>
+
+  <!-- SEC 15 -->
+  <div class="sec" id="sec15">
+    <div class="sec-label">Section 15 — Accounting Feature</div>
+    <div class="sec-title"><i class="ti ti-report-money"></i> Accounting &amp; Financial Data <span class="sec-sub">(ฟีเจอร์ข้อมูลทางบัญชี)</span></div>
+    <div class="card">
+      <ul>
+        <li>This feature connects directly to the accounting and financial data from the green columns in the Excel template (depreciation budget). Once complete, this page shows exactly how many assets still need depreciation calculated. <span class="th">(ฟีเจอร์นี้เชื่อมโยงกับข้อมูลทางบัญชีและการเงินที่กรอกไว้ในคอลัมน์สีเขียว)</span></li>
+        <li>
+          <strong>ตัดจำหน่าย/จำหน่ายออก (Write-off / Dispose)</strong> — tick an asset's checkbox and click <strong>จำหน่ายออก</strong>. <span class="th">(ติ๊กเลือกรายการแล้วกดจำหน่ายออก)</span>
+          <span class="note">A card pops up asking for disposal date (T+1), <strong>ราคาที่จำหน่ายออก</strong> (disposal price), and <strong>หมายเหตุ</strong>. Click Submit to preview, then Confirm. <span class="th">(กรอกวันที่ ราคาที่จำหน่ายออก และหมายเหตุ แล้วกด Submit เพื่อดู preview)</span></span>
+        </li>
+        <li>The disposal request appears under <strong>รายการอนุมัติ (Approval List)</strong>, where the manager can approve or decline. Once approved, the asset is marked <strong>จัดจำหน่ายเรียบร้อย</strong>. <span class="th">(ผู้จัดการสามารถอนุมัติหรือปฏิเสธ เมื่ออนุมัติแล้วสินทรัพย์จะถูกระบุว่าจัดจำหน่ายเรียบร้อย)</span></li>
+        <li><strong>รายการคำนวณค่าเสื่อมราคา (Depreciation Calculation List)</strong> — view per asset by month (รายตัว) or grouped by category (รายกลุ่ม), and export to Excel. <span class="th">(ดูรายตัวต่อเดือน หรือรวมเป็นรายกลุ่มตามหมวดหมู่ และ export ออกเป็น Excel)</span></li>
+        <li><strong>เอกสารการทำบัญชี JV (Accounting JV Document)</strong> — shows debit and credit entries for depreciation, filterable by month or year. <span class="th">(แสดงรายการเดบิตและเครดิตของค่าเสื่อมราคา กรองดูเป็นรายเดือนหรือรายปีได้)</span></li>
+        <li>
+          <strong>รายงานทางบัญชี (Accounting Reports)</strong> — three sub-menus:
+          <span class="note">
+            <strong>1. สินทรัพย์ที่หมดอายุ (Expired Assets)</strong> — shows expired items, with direct write-off option. <span class="th">(แสดงรายการสินทรัพย์หมดอายุ สามารถตัดจำหน่ายได้จากหน้านี้)</span><br><br>
+            <strong>2. การจัดจำหน่ายสินทรัพย์ถาวร (Fixed Asset Disposal)</strong> — shows all disposed assets, exportable. <span class="th">(แสดงรายการสินทรัพย์ที่จำหน่ายออกแล้ว สามารถ export ได้)</span><br><br>
+            <strong>3. หมายเหตุประกอบงบการเงิน (Notes to Financial Statements)</strong> — shows cost of tangible and intangible assets with opening balance / additions / disposals, exportable to Excel. <span class="th">(แสดงมูลค่าสินทรัพย์ พร้อมยอดยกมา ยอดเพิ่ม และยอดลด)</span>
+          </span>
+        </li>
+        <li><strong>สินทรัพย์ระหว่างก่อสร้าง (Construction in Progress)</strong> — for parts purchased separately to be assembled. Enter name, budget, tax invoice date, and supplier, then click Add. <span class="th">(สำหรับกรณีที่ซื้ออะไหล่แยกชิ้นมาประกอบเป็นสินทรัพย์ขนาดใหญ่)</span></li>
+        <li><strong>ที่ดิน (Land)</strong> — record land as an asset. Fill in name, โฉนด (title deed), เนื้อที่ (area), and วันที่ได้มา (acquisition date). <span class="th">(สำหรับองค์กรที่บันทึกที่ดินเป็นสินทรัพย์)</span></li>
+        <li>In accounting settings: <strong>หมวดหมู่ + หมายเหตุประกอบงบการเงิน</strong> — create and manage asset categories (e.g. Property &amp; Equipment, Intangible Assets, Land). <span class="th">(ใช้ดูและสร้างหมวดหมู่สินทรัพย์)</span></li>
+        <li><strong>งวดบัญชี (Accounting Period)</strong> — defaults to 1st of each month, customizable. Usually a one-time setup. <span class="th">(ตั้งค่าเริ่มต้นเป็นวันที่ 1 ของทุกเดือน ปรับได้ตามนโยบายองค์กร)</span></li>
+        <li><strong>ประวัติทางบัญชี (Accounting History)</strong> — a log of all accounting-related activity. <span class="th">(log บันทึกกิจกรรมทางบัญชีทั้งหมด)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "That covers the accounting and financial data feature. Next, let's look at how assets can be transferred between departments and branches."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 16 -->
+  <div class="sec" id="sec16">
+    <div class="sec-label">Section 16 — Transfer Feature</div>
+    <div class="sec-title"><i class="ti ti-transfer"></i> Asset Transfer <span class="sec-sub">(ฟีเจอร์โอนย้าย)</span></div>
+    <div class="card">
+      <ul>
+        <li>The transfer feature lets you change an asset's location — <strong>ภายในแผนก</strong> (within the same department), <strong>ข้ามแผนก</strong> (to a different department), or <strong>ข้ามสาขา</strong> (to a different branch). <span class="th">(3 รูปแบบ: ภายในแผนก ข้ามแผนก หรือข้ามสาขา)</span></li>
+        <li>Click <strong>คำขอของฉัน (My Requests)</strong> → <strong>สร้างคำขอโอนย้าย (Create Transfer Request)</strong>. The process has 3 steps. <span class="th">(ไปที่คำขอของฉัน แล้วกดสร้างคำขอโอนย้าย ซึ่งมี 3 ขั้นตอน)</span></li>
+        <li><strong>Step 1</strong> — choose the type of transfer. <span class="th">(เลือกประเภทการโอนย้าย)</span></li>
+        <li><strong>Step 2</strong> — choose the destination. e.g. select destination branch (Phuket), then floor and building. <span class="th">(เลือกสถานปลายทาง เช่น สาขาภูเก็ต แล้วเลือกชั้นและอาคาร)</span></li>
+        <li><strong>Step 3</strong> — select <strong>ผู้รับสินทรัพย์ (the recipient)</strong> at the destination. <span class="th">(เลือกผู้รับสินทรัพย์ที่ปลายทาง)</span></li>
+        <li>After completing all three steps, click Next — the asset list is filtered to only eligible assets. Select assets to move, or scan their QR codes to auto-check them off. <span class="th">(ระบบกรองรายการสินทรัพย์ที่โอนย้ายได้ สามารถสแกน QR Code แทนการเลือกด้วยมือได้)</span></li>
+        <li>Click Next again to see a preview, then click <strong>ส่งคำขอ (Submit Request)</strong>. <span class="th">(กดถัดไปอีกครั้งเพื่อดู preview แล้วกดส่งคำขอ)</span></li>
+        <li>The request goes to <strong>ผู้อนุมัติลำดับที่ 1</strong> (first approver), then <strong>ผู้อนุมัติลำดับที่ 2</strong> for a second check. Both can add notes. <span class="th">(คำขอจะถูกส่งไปยังผู้อนุมัติ 2 ลำดับ)</span></li>
+        <li>Once both approvers sign off, the recipient is notified. Delivery staff can export <strong>ใบโอนย้าย (Transfer Form)</strong> as a PDF — listing items being moved, approver names, and origin/destination inspectors. <span class="th">(สามารถ export ใบโอนย้ายเป็น PDF พร้อมรายการ ผู้อนุมัติ และผู้ตรวจสอบ)</span></li>
+        <li>When assets arrive, the recipient signs the printed form, then clicks <strong>รับสินทรัพย์ (Receive Asset)</strong> in Verscan to confirm receipt in the system. <span class="th">(เมื่อของถึง ผู้รับเซ็นใบโอนย้าย แล้วกดรับสินทรัพย์ในระบบ)</span></li>
+        <li>The asset's branch and location are now updated in the system. <span class="th">(สาขาและตำแหน่งของสินทรัพย์ถูกอัปเดตแล้ว)</span></li>
+      </ul>
+      <div class="transition"><i class="ti ti-arrow-right"></i> Transition: "That covers the transfer feature — together with everything we've walked through, this completes the full Verscan asset lifecycle. Let's wrap up by looking at how these features map to the available plans."</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SEC 17 -->
+  <div class="sec" id="sec17">
+    <div class="sec-label">Section 17 — Plans Overview</div>
+    <div class="sec-title"><i class="ti ti-stack-2"></i> Plans &amp; Pricing Overview <span class="sec-sub">(ภาพรวมแพ็กเกจ)</span></div>
+    <div class="card">
+      <ul>
+        <li>Verscan is offered across three plans, with each tier building on the one before it. <span class="th">(Verscan มีให้เลือก 3 แพ็กเกจ โดยแต่ละแพ็กเกจจะมีฟีเจอร์เพิ่มขึ้น)</span></li>
+        <li>
+          <span class="badge gray">Basic</span> — covers asset import and the full inventory counting workflow: importing asset data, pairing QR codes, opening count rounds, and the counting process itself. <span class="th">(Basic ครอบคลุมการนำเข้าข้อมูลสินทรัพย์และระบบการตรวจนับทั้งหมด)</span>
+        </li>
+        <li>
+          <span class="badge blue">Professional</span> — adds Accounting Data, Repair Notifications and their action flows, and Transfer features. <span class="th">(Professional เพิ่มข้อมูลทางบัญชี การแจ้งซ่อม และฟีเจอร์โอนย้าย)</span>
+        </li>
+        <li>
+          <span class="badge green">Enterprise</span> — adds audit-focused features to the inventory count menu: Systematic, Random, Monetary Unit Sampling (MUS), and Block Selection counting methods. <span class="th">(Enterprise เพิ่มฟีเจอร์ audit เช่น Systematic, Random, MUS และ Block Selection)</span>
+        </li>
+      </ul>
+      <div class="transition"><i class="ti ti-info-circle"></i> Note: "Full pricing and plan details can be discussed separately." <span class="th">(รายละเอียดราคาและแพ็กเกจเพิ่มเติมสามารถพูดคุยกันต่อไป)</span></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('navOverlay');
+
+  toggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Active nav item on scroll
+  const sections = document.querySelectorAll('.sec[id]');
+  const navLinks = document.querySelectorAll('.nav-item');
+  const headerH = 56;
+
+  function updateActive() {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top <= headerH + 40) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  // Section count display
+  const count = document.getElementById('sectionCount');
+  function updateCount() {
+    let visible = '';
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top <= headerH + 40) visible = sec.id;
+    });
+    if (visible) {
+      const match = visible.replace('sec', '');
+      count.textContent = 'Sec ' + match.replace(/([a-z])/g, ' $1').toUpperCase() + ' / 17';
+    }
+  }
+  window.addEventListener('scroll', updateCount, { passive: true });
+</script>
+</body>
+</html>
